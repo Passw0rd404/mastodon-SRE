@@ -5,7 +5,7 @@
 | Script | Usage | When to Run |
 |---|---|---|
 | `scripts/gen-grafana-alerts.py` | `python3 scripts/gen-grafana-alerts.py [--heartbeat]` | After editing alert rules, contact points, or routing policies |
-| `scripts/make-secret-examples.py` | `python3 scripts/make-secret-examples.py` | After adding/changing secret keys in `ci/` to refresh `secrets-example/` |
+| `scripts/make-secret-examples.py` | `python3 scripts/make-secret-examples.py` | After adding/changing secret keys in local `ci/` to refresh `secrets-example/` |
 | `scripts/grafana-token.sh` | `GRAFANA_URL=... GRAFANA_ADMIN_USER=... GRAFANA_ADMIN_PASSWORD=... MCP_GRAFANA_SERVER_TOKEN=... bash scripts/grafana-token.sh` | Once Grafana is up (or when rotating the `grafana-mcp` Viewer token) |
 | `scripts/cnpg-grant-metrics.sh` | `scripts/cnpg-grant-metrics.sh [namespace]` | Once after Mastodon DB migrations to enable Business dashboard queries |
 | `scripts/check-dashboards.py` | `python3 scripts/check-dashboards.py dashboards/*/*.json` | Before committing dashboards to catch undefined datasource vars |
@@ -18,10 +18,10 @@
 ## Common Workflows
 
 ### Rotate or Add a Sealed Secret
-1. Edit or create the plaintext Secret inside `charts/<area>/ci/<name>.yaml` (git-ignored).
+1. Create or edit the plaintext Secret inside your local, git-ignored `charts/<area>/ci/<name>.yaml` (copy from `charts/<area>/secrets-example/` if starting fresh).
 2. Seal it: `task sealed:seal IN=charts/<area>/ci/<name>.yaml`
 3. Update examples: `python3 scripts/make-secret-examples.py`
-4. Commit and push `charts/<area>/secrets/` + `secrets-example/`.
+4. Commit and push `charts/<area>/secrets/` + `secrets-example/` (`ci/` remains untracked).
 
 ### Add or Update Alert Rules
 1. Edit `CRITICAL` or `WARNING` lists in `scripts/gen-grafana-alerts.py`.
