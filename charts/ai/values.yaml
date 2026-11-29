@@ -26,7 +26,7 @@ dashboard:
   enabled: true
   auth:
     provider: external
-  publicUrl: https://ai.abdullahsameh.tech
+  publicUrl: https://ai.REPLACE_ME.example.com
   trustedProxies:
   - 10.0.0.0/8
   - 172.16.0.0/12
@@ -53,7 +53,7 @@ config:
     provider: azure-foundry
     api_mode: chat_completions
     default: gpt-5.4-mini
-    base_url: https://ai-hermes-test.openai.azure.com/openai/v1
+    base_url: https://REPLACE_ME_OPENAI_ENDPOINT.openai.azure.com/openai/v1
     context_length: 400000
   terminal:
     backend: local
@@ -143,8 +143,8 @@ soul:
     , Loki = \"loki\", Tempo = \"tempo\".\n- Prometheus cluster label is cluster=\"\
     mastodon\".\n- Grafana alerting has 37 provisioned rules in folder \"Alerts\"\
     \ (labels: severity=critical|warning, component=...).\n- Public domains via cloudflared\
-    \ -> traefik (traefik-system): dev.abdullahsameh.tech (Mastodon), grafana.abdullahsameh.tech\
-    \ (Grafana), ai.abdullahsameh.tech (Hermes).\n- Key namespaces:\n  * mastodon:\
+    \ -> traefik (traefik-system): dev.REPLACE_ME.example.com (Mastodon), grafana.REPLACE_ME.example.com\
+    \ (Grafana), ai.REPLACE_ME.example.com (Hermes).\n- Key namespaces:\n  * mastodon:\
     \ mastodon-web, mastodon-sidekiq-all-queues, mastodon-streaming, CNPG Postgres\
     \ (cluster \"mastodon\", poolers mastodon-pooler-rw/ro), Redis queue (mastodon-redis-ha)\
     \ & cache (mastodon-redis-cache) + HAProxy, ECK Elasticsearch (mastodon-eck).\n\
@@ -165,7 +165,7 @@ ingress:
   enabled: true
   className: traefik
   hosts:
-  - host: ai.abdullahsameh.tech
+  - host: ai.REPLACE_ME.example.com
     paths:
     - path: /
       pathType: Prefix

@@ -227,7 +227,7 @@ if "--heartbeat" in sys.argv:
     contact_points["contactPoints"].append({
         "orgId": 1, "name": "external-heartbeat",
         "receivers": [{"uid": "external-heartbeat", "type": "webhook", "disableResolveMessage": True,
-                       "settings": {"url": "$HEARTBEAT_URL", "httpMethod": "GET"}}],
+                       "settings": {"url": "$HEARTBEAT_URL", "httpMethod": "POST"}}],
     })
     policies["policies"][0]["routes"].insert(0, {
         "receiver": "external-heartbeat",

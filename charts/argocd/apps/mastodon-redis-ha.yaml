@@ -18,7 +18,7 @@ spec:
         parameters:
           - name: fullnameOverride
             value: mastodon-redis-ha
-    - repoURL: https://github.com/Passw0rd404/mastodon-SRE
+    - repoURL: https://github.com/REPLACE_ME_GITHUB_USER/mastodon-SRE
       targetRevision: HEAD
       ref: values
   destination:

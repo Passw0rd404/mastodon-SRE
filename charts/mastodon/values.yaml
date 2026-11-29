@@ -32,7 +32,7 @@ mastodon:
   # Do not detect the user's browser language, and use `locale` instead.
   forceLocale: false
   # The domain that this Mastodon instance will be reachable from.
-  localDomain: dev.abdullahsameh.tech
+  localDomain: dev.REPLACE_ME.example.com
   # If you want the Mastodon instance to be on a different domain than the user
   # tags, specify the instance domain here.
   #
@@ -74,7 +74,7 @@ mastodon:
   createAdmin:
     enabled: false
     username: admin
-    email: a26263842z@gmail.com
+    email: REPLACE_ME_EMAIL@example.com
     # Nodes on which this job will run.
     nodeSelector: {}
   # Set the log level for various components of mastodon.
@@ -417,8 +417,8 @@ mastodon:
   s3:
     enabled: true
     # Connection info.
-    hostname: "1ca37da478719196fd809bc2a62f57b0.r2.cloudflarestorage.com"
-    endpoint: "https://1ca37da478719196fd809bc2a62f57b0.r2.cloudflarestorage.com"
+    hostname: "REPLACE_ME_R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+    endpoint: "https://REPLACE_ME_R2_ACCOUNT_ID.r2.cloudflarestorage.com"
     protocol: https
     region: "auto"
     bucket: "mastodon"
@@ -613,7 +613,7 @@ ingress:
   className: traefik
   annotations: {}
   hosts:
-    - host: dev.abdullahsameh.tech
+    - host: dev.REPLACE_ME.example.com
       paths:
         - path: /
           pathType: Prefix

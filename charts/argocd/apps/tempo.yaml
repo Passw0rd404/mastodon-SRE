@@ -15,7 +15,7 @@ spec:
         releaseName: tempo
         valueFiles:
           - $values/charts/monitoring/tempo/values.yaml
-    - repoURL: https://github.com/Passw0rd404/mastodon-SRE
+    - repoURL: https://github.com/REPLACE_ME_GITHUB_USER/mastodon-SRE
       targetRevision: HEAD
       ref: values
   destination:

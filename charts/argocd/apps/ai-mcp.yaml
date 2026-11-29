@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Passw0rd404/mastodon-SRE
+    repoURL: https://github.com/REPLACE_ME_GITHUB_USER/mastodon-SRE
     targetRevision: HEAD
     path: charts/ai/mcp
   destination:

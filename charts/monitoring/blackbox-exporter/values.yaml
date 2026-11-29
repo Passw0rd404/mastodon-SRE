@@ -25,15 +25,15 @@ serviceMonitor:
   targets:
     - name: mastodon-home
       url: http://traefik.traefik-system.svc.cluster.local/
-      hostname: dev.abdullahsameh.tech
+      hostname: dev.REPLACE_ME.example.com
       module: http_2xx
     - name: mastodon-instance-api
       url: http://traefik.traefik-system.svc.cluster.local/api/v1/instance
-      hostname: dev.abdullahsameh.tech
+      hostname: dev.REPLACE_ME.example.com
       module: http_2xx
     - name: mastodon-streaming-health
       url: http://traefik.traefik-system.svc.cluster.local/api/v1/streaming/health
-      hostname: dev.abdullahsameh.tech
+      hostname: dev.REPLACE_ME.example.com
       module: http_2xx
     - name: cluster-dns
       url: kube-dns.kube-system.svc.cluster.local:53

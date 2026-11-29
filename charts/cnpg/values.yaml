@@ -41,7 +41,7 @@ cluster:
 backup:
   enabled: false
   provider: s3 # s3 | azure | gcs
-  destinationPath: "s3://your-bucket/mastodon/" # format depends on provider — see comment below
+  destinationPath: "s3://REPLACE_ME_BACKUP_BUCKET/mastodon/" # format depends on provider — see comment below
   existingSecret: mastodon-pg-backup-creds
   retentionPolicy: "30d"
   labels: {}
@@ -54,7 +54,7 @@ backup:
     schedule: "0 0 0 * * *"
   # provider-specific — only the block matching `provider:` above is used
   s3:
-    endpointURL: "https://<account-id>.r2.cloudflarestorage.com" # blank for real AWS S3
+    endpointURL: "https://REPLACE_ME_R2_ACCOUNT_ID.r2.cloudflarestorage.com" # blank for real AWS S3
     # existingSecret keys expected: ACCESS_KEY_ID, ACCESS_SECRET_KEY
   azure:
   # existingSecret key expected: AZURE_CONNECTION_STRING

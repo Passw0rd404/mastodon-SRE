@@ -30,8 +30,8 @@ grafana.ini:
     ha_redis_sentinel_master_name: mymaster
     ha_redis_prefix: grafana
   server:
-    domain: grafana.abdullahsameh.tech
-    root_url: https://grafana.abdullahsameh.tech
+    domain: grafana.REPLACE_ME.example.com
+    root_url: https://grafana.REPLACE_ME.example.com
 datasources:
   datasources.yaml:
     apiVersion: 1
@@ -92,6 +92,6 @@ ingress:
   enabled: true
   ingressClassName: traefik
   hosts:
-    - grafana.abdullahsameh.tech
+    - grafana.REPLACE_ME.example.com
   path: /
   pathType: Prefix
