@@ -1,0 +1,10 @@
+# Example only. Generate via: cloudflared tunnel create mastodon-sre
+# Then wrap ~/.cloudflared/<TUNNEL_ID>.json under key credentials.json and seal with: task sealed:seal
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cloudflare-tunnel-creds
+  namespace: cloudflared
+type: Opaque
+stringData:
+  credentials.json: CHANGE_ME

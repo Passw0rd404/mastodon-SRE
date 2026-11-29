@@ -52,3 +52,19 @@ metadata:
   name: ai
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: traefik-system
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudflared
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false

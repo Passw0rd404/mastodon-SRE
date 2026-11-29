@@ -24,17 +24,17 @@ serviceMonitor:
     module: http_2xx
   targets:
     - name: mastodon-home
-      url: https://traefik.traefik-system.svc.cluster.local/
-      hostname: mastodon.local
-      module: http_2xx_insecure
+      url: http://traefik.traefik-system.svc.cluster.local/
+      hostname: dev.abdullahsameh.tech
+      module: http_2xx
     - name: mastodon-instance-api
-      url: https://traefik.traefik-system.svc.cluster.local/api/v1/instance
-      hostname: mastodon.local
-      module: http_2xx_insecure
+      url: http://traefik.traefik-system.svc.cluster.local/api/v1/instance
+      hostname: dev.abdullahsameh.tech
+      module: http_2xx
     - name: mastodon-streaming-health
-      url: https://traefik.traefik-system.svc.cluster.local/api/v1/streaming/health
-      hostname: mastodon.local
-      module: http_2xx_insecure
+      url: http://traefik.traefik-system.svc.cluster.local/api/v1/streaming/health
+      hostname: dev.abdullahsameh.tech
+      module: http_2xx
     - name: cluster-dns
       url: kube-dns.kube-system.svc.cluster.local:53
       module: dns_kubernetes

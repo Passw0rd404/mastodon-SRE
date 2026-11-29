@@ -1,0 +1,47 @@
+deployment:
+  replicas: 1
+
+service:
+  enabled: true
+  spec:
+    type: ClusterIP
+
+ports:
+  web:
+    forwardedHeaders:
+      insecure: true
+
+providers:
+  kubernetesIngress:
+    enabled: true
+    publishedService:
+      enabled: false
+    ingressEndpoint:
+      hostname: traefik.traefik-system.svc.cluster.local
+
+metrics:
+  prometheus:
+    entryPoint: metrics
+    addRoutersLabels: true
+    service:
+      enabled: true
+    serviceMonitor:
+      enabled: true
+      honorLabels: true
+
+logs:
+  general:
+    format: json
+    level: INFO
+  access:
+    enabled: true
+    format: json
+
+tracing:
+  otlp:
+    enabled: true
+    http:
+      enabled: true
+      endpoint: http://tempo.monitoring.svc.cluster.local:4318/v1/traces
+      headers:
+        X-Scope-OrgID: sre

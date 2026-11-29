@@ -1,0 +1,19 @@
+replicaCount: 2
+
+cloudflare:
+  tunnelName: mastodon-sre
+  secretName: cloudflare-tunnel-creds
+  ingress:
+    - hostname: dev.abdullahsameh.tech
+      service: http://traefik.traefik-system.svc.cluster.local:80
+    - hostname: grafana.abdullahsameh.tech
+      service: http://traefik.traefik-system.svc.cluster.local:80
+    - hostname: ai.abdullahsameh.tech
+      service: http://traefik.traefik-system.svc.cluster.local:80
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    memory: 128Mi

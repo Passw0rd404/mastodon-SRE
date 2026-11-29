@@ -32,7 +32,7 @@ mastodon:
   # Do not detect the user's browser language, and use `locale` instead.
   forceLocale: false
   # The domain that this Mastodon instance will be reachable from.
-  localDomain: mastodon.local
+  localDomain: dev.abdullahsameh.tech
   # If you want the Mastodon instance to be on a different domain than the user
   # tags, specify the instance domain here.
   #
@@ -55,7 +55,7 @@ mastodon:
   #
   # For more information, please see:
   # https://docs.joinmastodon.org/admin/config/#trusted_proxy_ip
-  trustedProxyIp: ""
+  trustedProxyIp: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
   # If set to true, the frontpage of your Mastodon server will always redirect
   # to the first profile in the database and registrations will be disabled.
   singleUserMode: false
@@ -613,7 +613,7 @@ ingress:
   className: traefik
   annotations: {}
   hosts:
-    - host: mastodon.local
+    - host: dev.abdullahsameh.tech
       paths:
         - path: /
           pathType: Prefix

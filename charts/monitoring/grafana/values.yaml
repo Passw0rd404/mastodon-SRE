@@ -29,6 +29,9 @@ grafana.ini:
     ha_redis_sentinel_mode_enabled: true
     ha_redis_sentinel_master_name: mymaster
     ha_redis_prefix: grafana
+  server:
+    domain: grafana.abdullahsameh.tech
+    root_url: https://grafana.abdullahsameh.tech
 datasources:
   datasources.yaml:
     apiVersion: 1
@@ -85,3 +88,10 @@ initChownData:
   enabled: false
 deploymentStrategy:
   type: RollingUpdate
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - grafana.abdullahsameh.tech
+  path: /
+  pathType: Prefix

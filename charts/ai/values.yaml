@@ -21,6 +21,11 @@ dashboard:
   enabled: true
   auth:
     provider: external
+  publicUrl: https://ai.abdullahsameh.tech
+  trustedProxies:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
 service:
   enabled: true
   ports:
@@ -87,3 +92,11 @@ soul:
     the command the engineer should run themselves.
     Keep token use low: aggregate before fetching raw data, use short time ranges,
     narrow label selectors, and small limits. Summarise findings, cite what you queried.
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: ai.abdullahsameh.tech
+      paths:
+        - path: /
+          pathType: Prefix

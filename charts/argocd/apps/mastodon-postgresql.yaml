@@ -26,3 +26,10 @@ spec:
         duration: 10s
         factor: 2
         maxDuration: 3m
+    syncOptions:
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: postgresql.cnpg.io
+      kind: Cluster
+      jsonPointers:
+        - /spec/monitoring/customQueriesConfigMap
