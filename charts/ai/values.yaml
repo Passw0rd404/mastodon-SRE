@@ -52,8 +52,9 @@ config:
   model:
     provider: azure-foundry
     api_mode: chat_completions
-    default: gpt-41-mini
+    default: gpt-5.4-mini
     base_url: https://ai-hermes-test.openai.azure.com/openai/v1
+    context_length: 400000
   terminal:
     backend: local
   agent:
@@ -77,6 +78,13 @@ config:
     - vision
     - computer_use
     - kanban
+    - memory
+    - skills
+    - todo
+    - session_search
+    - project
+    - onboarding
+    - x_search
   mcp_servers:
     grafana:
       url: http://grafana-mcp.ai.svc.cluster.local:8000/mcp
@@ -114,6 +122,8 @@ config:
     title_generation:
       model_upgrade_enabled: false
   memory:
+    memory_enabled: false
+    user_profile_enabled: false
     nudge_interval: 0
   tool_budget:
     mcp_result_size_chars: 100000
