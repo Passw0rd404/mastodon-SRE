@@ -7,7 +7,7 @@ serviceMonitor:
   enabled: true
 operator:
   builtInTrivyServer: true
-  scanJobsConcurrentLimit: 2
+  scanJobsConcurrentLimit: 1
   scanJobTimeout: 30m
   vulnerabilityScannerScanOnlyCurrentRevisions: true
   configAuditScannerScanOnlyCurrentRevisions: true
@@ -19,3 +19,11 @@ trivy:
     limits:
       cpu: "1"
       memory: 1Gi
+    requests:
+      cpu: 25m
+      memory: 100M
+  server:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 512Mi

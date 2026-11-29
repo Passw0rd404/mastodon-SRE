@@ -120,9 +120,6 @@ poolerRO:
     limits:
       cpu: "250m"
       memory: "128Mi"
-fediscoverer:
-  enabled: true
-  existingSecret: fediscoverer-pg-creds
 grafana:
   enabled: true
   existingSecret: grafana-pg-creds

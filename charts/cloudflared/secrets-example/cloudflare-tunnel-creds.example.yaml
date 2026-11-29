@@ -1,5 +1,4 @@
-# Example only. Generate via: cloudflared tunnel create mastodon-sre
-# Then wrap ~/.cloudflared/<TUNNEL_ID>.json under key credentials.json and seal with: task sealed:seal
+# Example only. Copy it, replace every CHANGE_ME, then: kubectl apply -f <file>
 apiVersion: v1
 kind: Secret
 metadata:
