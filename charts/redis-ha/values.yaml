@@ -1,62 +1,76 @@
-redis:
-  namespace: mastodon
-  replicas: 2
-  image:
-    repository: valkey/valkey
-    tag: "8.0.1-alpine"
+namespace: mastodon
+replicas: 2
+image:
+  repository: valkey/valkey
+  tag: "8.0.1-alpine"
+auth: true
+authKey: password
+existingSecret: mastodon-redis-app-creds
+exporter:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+  extraArgs:
+    check-single-keys: "queue:default,queue:push,queue:pull,queue:ingress,queue:mailers,queue:scheduler,schedule,retry,dead"
+sentinel:
+  customCommand:
+    - valkey-server
+  customArgs:
+    - /data/conf/sentinel.conf
+    - --sentinel
+  quorum: 2
   auth: true
-  authKey: password
+  authKey: sentinelPassword
   existingSecret: mastodon-redis-app-creds
-
-  exporter:
+haproxy:
+  enabled: true
+  replicas: 1
+  hardAntiAffinity: false
+  metrics:
     enabled: true
     serviceMonitor:
       enabled: true
-    extraArgs:
-      check-single-keys: "queue:default,queue:push,queue:pull,queue:ingress,queue:mailers,queue:scheduler,schedule,retry,dead"
-
-  sentinel:
-    customCommand:
-      - valkey-server
-    customArgs:
-      - /data/conf/sentinel.conf
-      - --sentinel
-    quorum: 2
-    masterGroupName: mastodon-app
-    auth: true
-    authKey: sentinelPassword
-    existingSecret: mastodon-redis-app-creds
-
-  haproxy:
+persistentVolume:
+  enabled: true
+  storageClass: ""
+  size: 10Gi
+  accessModes:
+    - ReadWriteOnce
+hardAntiAffinity: false
+topologySpreadConstraints:
+  topologyKey: topology.kubernetes.io/zone
+  whenUnsatisfiable: ScheduleAnyway
+resources:
+  requests:
+    cpu: "250m"
+    memory: "512Mi"
+  limits:
+    cpu: "1"
+    memory: "1Gi"
+redis:
+  config:
+    maxmemory-policy: noeviction
+---
+existingSecret: mastodon-redis-cache-creds
+authKey: password
+exporter:
+  enabled: true
+  serviceMonitor:
     enabled: true
-    replicas: 1
-    hardAntiAffinity: false
-    metrics:
-      enabled: true
-      serviceMonitor:
-        enabled: true
-
-  persistentVolume:
-    enabled: true
-    storageClass: ""
-    size: 10Gi
-    accessModes:
-      - ReadWriteOnce
-
+sentinel:
+  auth: true
+  authKey: sentinelPassword
+  existingSecret: mastodon-redis-cache-creds
+haproxy:
+  enabled: true
   hardAntiAffinity: false
-
-  topologySpreadConstraints:
-    topologyKey: topology.kubernetes.io/zone
-    whenUnsatisfiable: ScheduleAnyway
-
-  resources:
-    requests:
-      cpu: "250m"
-      memory: "512Mi"
-    limits:
-      cpu: "1"
-      memory: "1Gi"
-
-  redis:
-    config:
-      maxmemory-policy: noeviction
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+persistentVolume:
+  enabled: false
+redis:
+  config:
+    maxmemory-policy: allkeys-lru
+    maxmemory: "512mb"

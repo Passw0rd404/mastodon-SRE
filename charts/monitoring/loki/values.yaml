@@ -1,23 +1,23 @@
 deploymentMode: Distributed
-
 monitoring:
   serviceMonitor:
     enabled: true
   dashboards:
     enabled: true
-
 ingester:
-  replicas: 3
+  replicas: 1
+  zoneAwareReplication:
+    enabled: false
 distributor:
-  replicas: 2
+  replicas: 1
 querier:
-  replicas: 2
+  replicas: 1
 queryFrontend:
-  replicas: 2
+  replicas: 1
 queryScheduler:
-  replicas: 2
+  replicas: 1
 indexGateway:
-  replicas: 2
+  replicas: 1
 compactor:
   replicas: 1
 ruler:
@@ -28,7 +28,6 @@ read:
   replicas: 0
 write:
   replicas: 0
-
 defaults:
   extraArgs:
     - -config.expand-env=true
@@ -39,7 +38,6 @@ defaults:
     - name: R2_SECRET_ACCESS_KEY
       valueFrom:
         secretKeyRef: {name: r2-monitoring-creds, key: secret-access-key}
-
 loki:
   auth_enabled: true
   limits_config:
@@ -67,12 +65,15 @@ loki:
       secretAccessKey: ${R2_SECRET_ACCESS_KEY}
       s3ForcePathStyle: true
       insecure: false
-
+      endpoint: 1ca37da478719196fd809bc2a62f57b0.r2.cloudflarestorage.com
+  commonConfig:
+    replication_factor: 1
 chunksCache:
   allocatedMemory: 1024
+  enabled: false
 resultsCache:
   allocatedMemory: 512
-
+  enabled: false
 lokiCanary:
   enabled: false
 test:

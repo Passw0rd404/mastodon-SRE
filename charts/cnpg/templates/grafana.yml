@@ -1,0 +1,25 @@
+{{- if .Values.grafana.enabled }}
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: grafana
+  namespace: {{ .Values.namespace | quote }}
+spec:
+  cluster:
+    name: {{ .Values.cluster.name | quote }}
+  name: grafana
+  login: true
+  passwordSecret:
+    name: {{ .Values.grafana.existingSecret | quote }}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: grafana
+  namespace: {{ .Values.namespace | quote }}
+spec:
+  cluster:
+    name: {{ .Values.cluster.name | quote }}
+  name: grafana
+  owner: grafana
+{{- end }}

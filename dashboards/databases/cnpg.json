@@ -2757,7 +2757,7 @@
     {
       "collapsed": false,
       "datasource": {
-        "uid": "prometheus"
+        "uid": "${ds_mimir}"
       },
       "gridPos": {
         "h": 1,
@@ -2770,7 +2770,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "prometheus"
+            "uid": "${ds_mimir}"
           },
           "refId": "A"
         }
@@ -3916,7 +3916,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "prometheus"
+        "uid": "${ds_mimir}"
       },
       "gridPos": {
         "h": 1,
@@ -4885,7 +4885,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "prometheus"
+            "uid": "${ds_mimir}"
           },
           "refId": "A"
         }
@@ -4896,7 +4896,7 @@
     {
       "collapsed": false,
       "datasource": {
-        "uid": "prometheus"
+        "uid": "${ds_mimir}"
       },
       "gridPos": {
         "h": 1,
@@ -4909,7 +4909,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "prometheus"
+            "uid": "${ds_mimir}"
           },
           "refId": "A"
         }
@@ -5706,7 +5706,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "prometheus"
+        "uid": "${ds_mimir}"
       },
       "gridPos": {
         "h": 1,
@@ -6429,7 +6429,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "prometheus"
+            "uid": "${ds_mimir}"
           },
           "refId": "A"
         }
@@ -6440,7 +6440,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "prometheus"
+        "uid": "${ds_mimir}"
       },
       "gridPos": {
         "h": 1,
@@ -6857,7 +6857,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "prometheus"
+            "uid": "${ds_mimir}"
           },
           "refId": "A"
         }
@@ -6868,7 +6868,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "prometheus"
+        "uid": "${ds_mimir}"
       },
       "gridPos": {
         "h": 1,
@@ -7274,7 +7274,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "prometheus"
+            "uid": "${ds_mimir}"
           },
           "refId": "A"
         }
@@ -7285,7 +7285,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "prometheus"
+        "uid": "${ds_mimir}"
       },
       "gridPos": {
         "h": 1,
@@ -7505,7 +7505,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "prometheus"
+            "uid": "${ds_mimir}"
           },
           "refId": "A"
         }
@@ -7516,7 +7516,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "prometheus"
+        "uid": "${ds_mimir}"
       },
       "gridPos": {
         "h": 1,
@@ -7626,7 +7626,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "prometheus"
+            "uid": "${ds_mimir}"
           },
           "refId": "A"
         }
@@ -7637,7 +7637,7 @@
     {
       "collapsed": true,
       "datasource": {
-        "uid": "prometheus"
+        "uid": "${ds_mimir}"
       },
       "gridPos": {
         "h": 1,
@@ -7879,7 +7879,7 @@
       "targets": [
         {
           "datasource": {
-            "uid": "prometheus"
+            "uid": "${ds_mimir}"
           },
           "refId": "A"
         }

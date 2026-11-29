@@ -2,10 +2,8 @@
 metaMonitoring:
   serviceMonitor:
     enabled: true
-
 minio:
   enabled: false
-
 global:
   extraEnv:
     - name: R2_ACCESS_KEY_ID
@@ -14,7 +12,6 @@ global:
     - name: R2_SECRET_ACCESS_KEY
       valueFrom:
         secretKeyRef: {name: r2-monitoring-creds, key: secret-access-key}
-
 mimir:
   structuredConfig:
     blocks_storage:
@@ -25,6 +22,8 @@ mimir:
         insecure: false
         access_key_id: "${R2_ACCESS_KEY_ID}"
         secret_access_key: "${R2_SECRET_ACCESS_KEY}"
+        endpoint: 1ca37da478719196fd809bc2a62f57b0.r2.cloudflarestorage.com
+        bucket_name: sre-mimir
     ruler_storage:
       backend: s3
       storage_prefix: ruler
@@ -33,6 +32,8 @@ mimir:
         insecure: false
         access_key_id: "${R2_ACCESS_KEY_ID}"
         secret_access_key: "${R2_SECRET_ACCESS_KEY}"
+        endpoint: 1ca37da478719196fd809bc2a62f57b0.r2.cloudflarestorage.com
+        bucket_name: sre-mimir
     alertmanager_storage:
       backend: s3
       storage_prefix: alertmanager
@@ -41,6 +42,8 @@ mimir:
         insecure: false
         access_key_id: "${R2_ACCESS_KEY_ID}"
         secret_access_key: "${R2_SECRET_ACCESS_KEY}"
+        endpoint: 1ca37da478719196fd809bc2a62f57b0.r2.cloudflarestorage.com
+        bucket_name: sre-mimir
     ingest_storage:
       kafka:
         auto_create_topic_default_partitions: 10

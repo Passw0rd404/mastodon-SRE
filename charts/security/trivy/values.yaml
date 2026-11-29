@@ -3,18 +3,15 @@ nodeCollector:
     - key: node-role.kubernetes.io/control-plane
       operator: Exists
       effect: NoSchedule
-
 serviceMonitor:
   enabled: true
-
 operator:
   builtInTrivyServer: true
-  scanJobsConcurrentLimit: 3
+  scanJobsConcurrentLimit: 2
   scanJobTimeout: 30m
   vulnerabilityScannerScanOnlyCurrentRevisions: true
   configAuditScannerScanOnlyCurrentRevisions: true
   metricsVulnIdEnabled: true
-
 trivy:
   ignoreUnfixed: true
   timeout: 25m

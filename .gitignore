@@ -63,3 +63,12 @@ pnpm-debug.log*
 
 # GitHub Actions
 # .github/workflows/ is intentionally NOT ignored
+
+.secrets/
+.dump/
+
+# Track Argo CD secrets app and sealed secrets inside charts/*/secrets/
+!charts/argocd/apps/secrets.yaml
+!charts/*/secrets/
+!charts/*/secrets/*.yaml
+!charts/*/secrets/*.yml

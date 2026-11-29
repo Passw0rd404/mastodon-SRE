@@ -1,5 +1,0 @@
-eck-elasticsearch:
-  http:
-    tls:
-      selfSignedCertificate:
-        disabled: true

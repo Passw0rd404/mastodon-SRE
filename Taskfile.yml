@@ -39,6 +39,7 @@ tasks:
     desc: Install Argo CD and point it at this repo
     cmds:
       - task: argocd:install
+      - task: sealed:key
       - task: argocd:root
 
   argocd:ui:
@@ -53,3 +54,55 @@ tasks:
     cmds:
       - |
         kubectl --context {{.CTX}} -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
+
+  sealed:keygen:
+    desc: Create the sealing key pair (private part stays in .secrets/, public cert is committed)
+    preconditions:
+      - sh: test ! -e .secrets/sealed-secrets.key
+        msg: ".secrets/sealed-secrets.key already exists - refusing to overwrite it"
+    cmds:
+      - mkdir -p .secrets && chmod 700 .secrets
+      - openssl req -x509 -nodes -newkey rsa:4096 -days 3650 -keyout .secrets/sealed-secrets.key -out charts/sealed-secrets/sealed-secrets.crt -subj "/CN=sealed-secret/O=sealed-secret"
+      - |
+        kubectl create secret tls sealed-secrets-key-byo -n kube-system --cert=charts/sealed-secrets/sealed-secrets.crt --key=.secrets/sealed-secrets.key --dry-run=client -o yaml \
+          | kubectl label --local -f - sealedsecrets.bitnami.com/sealed-secrets-key=active -o yaml > .secrets/sealed-secrets-key.yaml
+      - chmod 600 .secrets/sealed-secrets.key .secrets/sealed-secrets-key.yaml
+
+  sealed:key:
+    desc: Apply the sealing key before the controller starts (KEY=path to override)
+    deps: [guard]
+    vars:
+      KEYFILE: '{{default ".secrets/sealed-secrets-key.yaml" .KEY}}'
+    preconditions:
+      - sh: test -f "{{.KEYFILE}}"
+        msg: "Sealing key '{{.KEYFILE}}' not found. Put your key manifest there, pass KEY=/path/to/key.yaml, or (first time only) run: task sealed:keygen"
+    cmds:
+      - kubectl --context {{.CTX}} apply -f {{.KEYFILE}}
+
+  sealed:seal:
+    desc: "Seal a plain secret, e.g. task sealed:seal IN=charts/monitoring/ci/grafana-admin.yaml"
+    preconditions:
+      - sh: test -f "{{.IN}}"
+        msg: "IN=<path to a plain secret inside a ci/ folder> is required"
+      - sh: echo "{{.IN}}" | grep -q '/ci/'
+        msg: "IN must be inside a ci/ folder"
+    cmds:
+      - |
+        OUT="$(echo "{{.IN}}" | sed 's#/ci/#/secrets/#')"
+        mkdir -p "$(dirname "$OUT")"
+        kubeseal --cert charts/sealed-secrets/sealed-secrets.crt --format yaml < "{{.IN}}" > "$OUT"
+        echo "wrote $OUT"
+
+  mastodon:create-admin:
+    desc: "Create & approve initial Mastodon Owner user, e.g. task mastodon:create-admin CTX=<ctx> EMAIL=you@example.com"
+    deps: [guard]
+    preconditions:
+      - sh: test -n "{{.EMAIL}}"
+        msg: "EMAIL is required, e.g. task mastodon:create-admin CTX=<ctx> EMAIL=you@example.com"
+    cmds:
+      - |
+        kubectl --context {{.CTX}} -n mastodon exec -it deploy/mastodon-web -c mastodon-web -- \
+          env RAILS_ENV=production bin/tootctl accounts create admin --email {{.EMAIL}} --confirmed --role Owner
+      - |
+        kubectl --context {{.CTX}} -n mastodon exec deploy/mastodon-web -c mastodon-web -- \
+          env RAILS_ENV=production bin/tootctl accounts modify admin --approve

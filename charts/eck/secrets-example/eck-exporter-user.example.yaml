@@ -1,0 +1,11 @@
+# Example only. Copy it, replace every CHANGE_ME, then: kubectl apply -f <file>
+apiVersion: v1
+kind: Secret
+metadata:
+  name: eck-exporter-user
+  namespace: mastodon
+type: kubernetes.io/basic-auth
+stringData:
+  username: CHANGE_ME
+  password: CHANGE_ME
+  roles: CHANGE_ME

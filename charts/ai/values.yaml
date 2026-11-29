@@ -1,8 +1,6 @@
 fullnameOverride: hermes
-
 bootstrap:
   overwrite: true
-
 extraInitContainers:
   - name: fix-data-perms
     image: busybox:1.38
@@ -10,47 +8,39 @@ extraInitContainers:
     securityContext: {runAsUser: 0}
     volumeMounts:
       - {name: data, mountPath: /opt/data}
-
 replicaCount: 1
 controller:
   type: deployment
-
 serviceAccount:
   automountServiceAccountToken: false
-
 env: {}
 extraEnvFrom:
   - secretRef:
       name: hermes-secrets
-
 dashboard:
   enabled: true
   auth:
     provider: external
-
 service:
   enabled: true
   ports:
     - name: dashboard
       port: 9119
       targetPort: 9119
-
 apiServer:
   enabled: false
-
 persistence:
   enabled: true
-  size: 5Gi
-
+  size: 2Gi
 resources:
   requests: {cpu: 100m, memory: 512Mi}
-  limits: {memory: 1Gi}
-
+  limits: {memory: 2Gi}
 config:
   model:
     provider: azure-foundry
     api_mode: chat_completions
     default: gpt-41-mini
+    base_url: https://ai-hermes-test.openai.azure.com/openai/v1
   terminal:
     backend: local
   agent:
@@ -88,7 +78,6 @@ config:
       tools:
         prompts: false
         resources: false
-
 soul:
   text: |
     You are a read-only SRE assistant inside this Kubernetes cluster. You can only

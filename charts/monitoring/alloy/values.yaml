@@ -1,17 +1,13 @@
 scrape:
   apiserver: true
   coredns: true
-
 controller:
   type: deployment
   replicas: 1
-
 serviceMonitor:
   enabled: true
-
 # Kubelet certs are self-signed on kind. Override per environment.
-kubeletInsecureTLS: false
-
+kubeletInsecureTLS: true
 alloy:
   clustering:
     enabled: true
@@ -178,3 +174,8 @@ alloy:
         }
       }
       {{- end }}
+  extraEnv:
+    - name: MIMIR_URL
+      value: http://mimir-gateway.monitoring.svc.cluster.local/api/v1/push
+    - name: CLUSTER_NAME
+      value: mastodon

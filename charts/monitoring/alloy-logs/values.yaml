@@ -1,6 +1,5 @@
 controller:
   type: daemonset
-
 alloy:
   clustering:
     enabled: true
@@ -181,6 +180,14 @@ alloy:
         }
         forward_to = [loki.write.loki.receiver]
       }
-
+  extraEnv:
+    - name: NODE_NAME
+      valueFrom:
+        fieldRef:
+          fieldPath: spec.nodeName
+    - name: LOKI_URL
+      value: http://loki-gateway.monitoring.svc.cluster.local/loki/api/v1/push
+    - name: CLUSTER_NAME
+      value: mastodon
 serviceMonitor:
   enabled: true

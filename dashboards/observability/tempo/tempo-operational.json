@@ -1096,7 +1096,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.99, sum(rate(tempodb_blocklist_poll_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/$component.*\"}[$__rate_interval])) by (le)) < ($latency_metrics * +Inf)",
@@ -1108,7 +1108,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.9, sum(rate(tempodb_blocklist_poll_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/$component.*\"}[$__rate_interval])) by (le)) < ($latency_metrics * +Inf)",
@@ -1119,7 +1119,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.5, sum(rate(tempodb_blocklist_poll_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/$component.*\"}[$__rate_interval])) by (le)) < ($latency_metrics * +Inf)",
@@ -1131,7 +1131,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.99, sum(rate(tempodb_blocklist_poll_duration_seconds{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/$component.*\"}[$__rate_interval])) by (le)) < ($latency_metrics * -Inf)",
@@ -1144,7 +1144,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.9, sum(rate(tempodb_blocklist_poll_duration_seconds{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/$component.*\"}[$__rate_interval])) by (le)) < ($latency_metrics * -Inf)",
@@ -1156,7 +1156,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.5, sum(rate(tempodb_blocklist_poll_duration_seconds{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/$component.*\"}[$__rate_interval])) by (le)) < ($latency_metrics * -Inf)",
@@ -1351,7 +1351,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.99, sum(rate(tempodb_retention_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/compactor\"}[$__rate_interval])) by (le)) < ($latency_metrics * +Inf)",
@@ -1363,7 +1363,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.9, sum(rate(tempodb_retention_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/compactor\"}[$__rate_interval])) by (le)) < ($latency_metrics * +Inf)",
@@ -1375,7 +1375,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.5, sum(rate(tempodb_retention_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/compactor\"}[$__rate_interval])) by (le)) < ($latency_metrics * +Inf)",
@@ -1387,7 +1387,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.99, sum(rate(tempodb_retention_duration_seconds{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/compactor\"}[$__rate_interval]))) < ($latency_metrics * -Inf)",
@@ -1400,7 +1400,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.9, sum(rate(tempodb_retention_duration_seconds{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/compactor\"}[$__rate_interval]))) < ($latency_metrics * -Inf)",
@@ -1413,7 +1413,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "mimir-ops-03"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(.5, sum(rate(tempodb_retention_duration_seconds{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/compactor\"}[$__rate_interval])) ) < ($latency_metrics * -Inf)",
@@ -3296,7 +3296,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "P666011C0B63BDCA4"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "sum by(cluster) (rate(tempo_distributor_spans_received_total{cluster=\"$cluster\", namespace=\"$namespace\"}[$__rate_interval]))",
@@ -3395,7 +3395,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "cortex-ops-01"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "sum(tempo_distributor_queue_length{cluster=~\"$cluster\", namespace=~\"$namespace\", job=~\".*/distributor\"}) by (name)",
@@ -3493,7 +3493,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "mimir-ops-03"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "sum(rate(tempo_distributor_metrics_generator_pushes_failures_total{namespace=~\"$namespace\", cluster=~\"$cluster\"}[1m])) by (namespace, cluster)",
@@ -3777,7 +3777,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "mimir-ops-03"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(.99, sum(rate(tempo_request_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/cortex-gw(-internal)?\", route=~\"(opentelemetry_proto_collector_trace_v1_traceservice_export|otlp_v1_traces)\"}[$__rate_interval])) by (le)) > ($latency_metrics * -Inf)",
@@ -3789,7 +3789,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "mimir-ops-03"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(.9, sum(rate(tempo_request_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/cortex-gw(-internal)?\", route=~\"(opentelemetry_proto_collector_trace_v1_traceservice_export|otlp_v1_traces)\"}[$__rate_interval])) by (le)) > ($latency_metrics * -Inf)",
@@ -3801,7 +3801,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "mimir-ops-03"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(.5, sum(rate(tempo_request_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/cortex-gw(-internal)?\", route=~\"(opentelemetry_proto_collector_trace_v1_traceservice_export|otlp_v1_traces)\"}[$__rate_interval])) by (le)) > ($latency_metrics * -Inf)",
@@ -3813,7 +3813,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "mimir-ops-03"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(.99, sum(rate(tempo_request_duration_seconds{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/cortex-gw(-internal)?\", route=~\"(opentelemetry_proto_collector_trace_v1_traceservice_export|otlp_v1_traces)\"}[$__rate_interval]))) < ($latency_metrics * -Inf)",
@@ -3826,7 +3826,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "mimir-ops-03"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(.9, sum(rate(tempo_request_duration_seconds{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/cortex-gw(-internal)?\", route=~\"(opentelemetry_proto_collector_trace_v1_traceservice_export|otlp_v1_traces)\"}[$__rate_interval]))) < ($latency_metrics * -Inf)",
@@ -3839,7 +3839,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "mimir-ops-03"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(.5, sum(rate(tempo_request_duration_seconds{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/cortex-gw(-internal)?\", route=~\"(opentelemetry_proto_collector_trace_v1_traceservice_export|otlp_v1_traces)\"}[$__rate_interval]))) < ($latency_metrics * -Inf)",
@@ -3937,7 +3937,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "cortex-ops-01"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "sum(rate(tempo_metrics_generator_spans_received_total{cluster=\"$cluster\", namespace=\"$namespace\"}[$__rate_interval]))",
@@ -3949,7 +3949,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "cortex-ops-01"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "sum(rate(tempo_metrics_generator_spans_discarded_total{cluster=\"$cluster\", namespace=\"$namespace\"}[$__rate_interval])) by (reason)",
@@ -4047,7 +4047,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "cortex-ops-01"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(.99, sum(rate(tempo_request_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=\"$namespace/metrics-generator\", route=~\"/tempopb.MetricsGenerator/PushSpans\"}[$__rate_interval])) by (le))",
@@ -4059,7 +4059,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "cortex-ops-01"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(.9, sum(rate(tempo_request_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=\"$namespace/metrics-generator\", route=~\"/tempopb.MetricsGenerator/PushSpans\"}[$__rate_interval])) by (le))",
@@ -4071,7 +4071,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "cortex-ops-01"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(.5, sum(rate(tempo_request_duration_seconds_bucket{cluster=\"$cluster\", namespace=\"$namespace\", job=\"$namespace/metrics-generator\", route=~\"/tempopb.MetricsGenerator/PushSpans\"}[$__rate_interval])) by (le))",
@@ -4571,7 +4571,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "P666011C0B63BDCA4"
+                "uid": "${ds}"
               },
               "expr": "gauge_memberlist_health_score{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/$component.*\"}",
               "interval": "",
@@ -4840,7 +4840,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "P666011C0B63BDCA4"
+                "uid": "${ds}"
               },
               "expr": "min(tempo_memberlist_client_kv_store_count{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/$component.*\"})",
               "interval": "",
@@ -4850,7 +4850,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "P666011C0B63BDCA4"
+                "uid": "${ds}"
               },
               "expr": "max(tempo_memberlist_client_kv_store_count{cluster=\"$cluster\", namespace=\"$namespace\", job=~\"$namespace/$component.*\"})",
               "interval": "",
@@ -5314,7 +5314,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "P666011C0B63BDCA4"
+            "uid": "${ds}"
           },
           "disableTextWrap": false,
           "editorMode": "builder",
@@ -5413,7 +5413,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "P666011C0B63BDCA4"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "expr": "sum(increase(tempodb_compaction_blocks_total{cluster=\"$cluster\", namespace=\"$namespace\"}[5m])) by (level)",

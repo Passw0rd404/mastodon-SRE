@@ -1,9 +1,7 @@
 fullnameOverride: elasticsearch-exporter
-
 es:
-  uri: http://mastodon-eck-eck-elasticsearch-es-http.mastodon.svc.cluster.local:9200
+  uri: http://mastodon-eck-es-http.mastodon.svc.cluster.local:9200
   all: true
-
 extraEnvSecrets:
   ES_USERNAME:
     secret: es-exporter-creds
@@ -11,10 +9,8 @@ extraEnvSecrets:
   ES_PASSWORD:
     secret: es-exporter-creds
     key: password
-
 serviceMonitor:
   enabled: true
-
 resources:
   requests:
     cpu: 25m

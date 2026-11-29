@@ -361,7 +361,7 @@
           "span": 6,
           "targets": [
             {
-              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/query-frontend\"})",
+              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/loki-query-frontend\"})",
               "format": "time_series",
               "legendFormat": "{{pod}}",
               "legendLink": null
@@ -720,7 +720,7 @@
           "span": 6,
           "targets": [
             {
-              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/query-scheduler\"})",
+              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/loki-query-scheduler\"})",
               "format": "time_series",
               "legendFormat": "{{pod}}",
               "legendLink": null
@@ -1079,7 +1079,7 @@
           "span": 6,
           "targets": [
             {
-              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/querier\"})",
+              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/loki-querier\"})",
               "format": "time_series",
               "legendFormat": "{{pod}}",
               "legendLink": null
@@ -1579,7 +1579,7 @@
           "span": 6,
           "targets": [
             {
-              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/index-gateway\"})",
+              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/loki-index-gateway\"})",
               "format": "time_series",
               "legendFormat": "{{pod}}",
               "legendLink": null
@@ -2079,7 +2079,7 @@
           "span": 6,
           "targets": [
             {
-              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/bloom-gateway\"})",
+              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/loki-bloom-gateway\"})",
               "format": "time_series",
               "legendFormat": "{{pod}}",
               "legendLink": null
@@ -2579,7 +2579,7 @@
           "span": 6,
           "targets": [
             {
-              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/(.*ingester|partition-ingester).*\"})",
+              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/loki-(.*ingester|partition-ingester).*\"})",
               "format": "time_series",
               "legendFormat": "{{pod}}",
               "legendLink": null
@@ -2938,7 +2938,7 @@
           "span": 6,
           "targets": [
             {
-              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/ruler\"})",
+              "expr": "sum by(pod) (go_memstats_heap_alloc_bytes{cluster=~\"$cluster\", job=~\"($namespace)/loki-ruler\"})",
               "format": "time_series",
               "legendFormat": "{{pod}}",
               "legendLink": null
@@ -2988,7 +2988,7 @@
           "span": 6,
           "targets": [
             {
-              "expr": "sum by(pod) (loki_prometheus_rule_group_rules{cluster=~\"$cluster\", job=~\"($namespace)/ruler\"}) or sum by(pod) (cortex_prometheus_rule_group_rules{cluster=~\"$cluster\", job=~\"($namespace)/ruler\"})",
+              "expr": "sum by(pod) (loki_prometheus_rule_group_rules{cluster=~\"$cluster\", job=~\"($namespace)/loki-ruler\"}) or sum by(pod) (cortex_prometheus_rule_group_rules{cluster=~\"$cluster\", job=~\"($namespace)/loki-ruler\"})",
               "format": "time_series",
               "legendFormat": "{{pod}}",
               "legendLink": null
