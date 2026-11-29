@@ -29,7 +29,7 @@ metrics:
       enabled: true
       honorLabels: true
 
-logs:
+log:
   general:
     format: json
     level: INFO
