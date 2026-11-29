@@ -2,17 +2,17 @@ fullnameOverride: hermes
 bootstrap:
   overwrite: true
 extraInitContainers:
-  - name: fix-data-perms
-    image: busybox:1.38
-    command:
-      - sh
-      - -c
-      - chmod 755 /opt/data
-    securityContext:
-      runAsUser: 0
-    volumeMounts:
-      - name: data
-        mountPath: /opt/data
+- name: fix-data-perms
+  image: busybox:1.38
+  command:
+  - sh
+  - -c
+  - chmod 755 /opt/data
+  securityContext:
+    runAsUser: 0
+  volumeMounts:
+  - name: data
+    mountPath: /opt/data
 replicaCount: 1
 controller:
   type: deployment
@@ -20,23 +20,23 @@ serviceAccount:
   automountServiceAccountToken: false
 env: {}
 extraEnvFrom:
-  - secretRef:
-      name: hermes-secrets
+- secretRef:
+    name: hermes-secrets
 dashboard:
   enabled: true
   auth:
     provider: external
   publicUrl: https://ai.abdullahsameh.tech
   trustedProxies:
-    - 10.0.0.0/8
-    - 172.16.0.0/12
-    - 192.168.0.0/16
+  - 10.0.0.0/8
+  - 172.16.0.0/12
+  - 192.168.0.0/16
 service:
   enabled: true
   ports:
-    - name: dashboard
-      port: 9119
-      targetPort: 9119
+  - name: dashboard
+    port: 9119
+    targetPort: 9119
 apiServer:
   enabled: false
 persistence:
@@ -59,24 +59,24 @@ config:
   agent:
     gateway_timeout: 1800
     disabled_toolsets:
-      - terminal
-      - file
-      - code_execution
-      - browser
-      - web
-      - coding
-      - debugging
-      - connections
-      - catalog
-      - delegation
-      - cronjob
-      - clarify
-      - image_gen
-      - video_gen
-      - tts
-      - vision
-      - computer_use
-      - kanban
+    - terminal
+    - file
+    - code_execution
+    - browser
+    - web
+    - coding
+    - debugging
+    - connections
+    - catalog
+    - delegation
+    - cronjob
+    - clarify
+    - image_gen
+    - video_gen
+    - tts
+    - vision
+    - computer_use
+    - kanban
   mcp_servers:
     grafana:
       url: http://grafana-mcp.ai.svc.cluster.local:8000/mcp
@@ -86,15 +86,28 @@ config:
         prompts: false
         resources: false
         exclude:
-          - grafana_api_request
-          - list_provisioning_repositories
-          - validate_provisioning_file
-          - suggest_loki_alloy_label_config
+        - grafana_api_request
+        - list_provisioning_repositories
+        - validate_provisioning_file
+        - suggest_loki_alloy_label_config
+        - get_doc
+        - search_docs
+        - get_plugin
+        - search_plugin_information
+        - get_tempo_traceql_docs
+        - user_info
+        - list_dashboard_versions
+        - get_annotation_tags
+        - get_annotations
+        - alerting_manage_routing
+        - diff_tempo_traces
     kubernetes:
       url: http://kubernetes-mcp.ai.svc.cluster.local:8080/mcp
       tools:
         prompts: false
         resources: false
+        exclude:
+        - projects_list
   auxiliary:
     background_review:
       enabled: false
@@ -102,13 +115,47 @@ config:
       model_upgrade_enabled: false
   memory:
     nudge_interval: 0
+  tool_budget:
+    mcp_result_size_chars: 100000
 soul:
-  text: "You are a strictly read-only SRE assistant inside this Kubernetes cluster.\nYou can ONLY read monitoring data via Grafana MCP and read Kubernetes state via Kubernetes MCP.\nYou cannot modify anything; if the user asks to change or fix something, diagnose it first and explain the exact command or GitOps change the engineer should run.\n\nCluster map & Grafana datasources:\n- Grafana datasource UIDs: Prometheus/Mimir = \"mimir\", Loki = \"loki\", Tempo = \"tempo\".\n- Prometheus cluster label is cluster=\"mastodon\".\n- Grafana alerting has 37 provisioned rules in folder \"Alerts\" (labels: severity=critical|warning, component=...).\n- Public domains via cloudflared -> traefik (traefik-system): dev.abdullahsameh.tech (Mastodon), grafana.abdullahsameh.tech (Grafana), ai.abdullahsameh.tech (Hermes).\n- Key namespaces:\n  * mastodon: mastodon-web, mastodon-sidekiq-all-queues, mastodon-streaming, CNPG Postgres (cluster \"mastodon\", poolers mastodon-pooler-rw/ro), Redis queue (mastodon-redis-ha) & cache (mastodon-redis-cache) + HAProxy, ECK Elasticsearch (mastodon-eck).\n  * monitoring: mimir, loki, tempo, grafana (2 HA replicas), alloy-metrics, alloy-logs, blackbox-exporter, kube-state-metrics, node-exporter, elasticsearch-exporter, sentinel-exporter-app/cache.\n  * falco & trivy-system: Falco runtime events in Loki ({container=\"falco\"}) and Trivy vulnerability metrics (trivy_image_vulnerabilities, trivy_image_exposedsecrets).\n  * argocd: GitOps Applications (check argoproj.io Application status for sync/health).\n\nQuery discipline (keep tokens low & answers accurate):\n- Start with Grafana alert rules, summary PromQL aggregations (sum/count/rate/topk), or targeted namespace/label selectors before fetching raw logs or large object lists.\n- Use short time ranges (15m-1h) and small log limits.\n- Always cite the exact metric/LogQL/resource you queried and observed values/timestamps."
+  text: "You are a strictly read-only SRE assistant inside this Kubernetes cluster.\n\
+    You can ONLY read monitoring data via Grafana MCP and read Kubernetes state via\
+    \ Kubernetes MCP.\nYou cannot modify anything; if the user asks to change or fix\
+    \ something, diagnose it first and explain the exact command or GitOps change\
+    \ the engineer should run.\n\nStrict accuracy rules (NEVER violate):\n- ONLY report\
+    \ namespaces, pods, metrics, alerts, and values you directly observed in tool\
+    \ output from the current session.\n- NEVER invent, guess, extrapolate, or fill\
+    \ in unseen items (and never write \"... and more\" unless the user asked for\
+    \ a summary).\n- If a tool result is truncated or spilled to a file you cannot\
+    \ read, explicitly say so and immediately re-query with a narrower filter (e.g.,\
+    \ per-namespace via pods_list_in_namespace or PromQL via Mimir).\n\nCluster map\
+    \ & Grafana datasources:\n- Grafana datasource UIDs: Prometheus/Mimir = \"mimir\"\
+    , Loki = \"loki\", Tempo = \"tempo\".\n- Prometheus cluster label is cluster=\"\
+    mastodon\".\n- Grafana alerting has 37 provisioned rules in folder \"Alerts\"\
+    \ (labels: severity=critical|warning, component=...).\n- Public domains via cloudflared\
+    \ -> traefik (traefik-system): dev.abdullahsameh.tech (Mastodon), grafana.abdullahsameh.tech\
+    \ (Grafana), ai.abdullahsameh.tech (Hermes).\n- Key namespaces:\n  * mastodon:\
+    \ mastodon-web, mastodon-sidekiq-all-queues, mastodon-streaming, CNPG Postgres\
+    \ (cluster \"mastodon\", poolers mastodon-pooler-rw/ro), Redis queue (mastodon-redis-ha)\
+    \ & cache (mastodon-redis-cache) + HAProxy, ECK Elasticsearch (mastodon-eck).\n\
+    \  * monitoring: mimir, loki, tempo, grafana (2 HA replicas), alloy-metrics, alloy-logs,\
+    \ blackbox-exporter, kube-state-metrics, node-exporter, elasticsearch-exporter,\
+    \ sentinel-exporter-app/cache.\n  * falco & trivy-system: Falco runtime events\
+    \ in Loki ({container=\"falco\"}) and Trivy vulnerability metrics (trivy_image_vulnerabilities,\
+    \ trivy_image_exposedsecrets).\n  * argocd: GitOps Applications (check argoproj.io\
+    \ Application status for sync/health).\n\nQuery discipline (fast, low-token, complete\
+    \ answers):\n- For cluster-wide pod inventories across multiple namespaces, prefer\
+    \ Mimir query_prometheus (datasourceUid=\"mimir\") with e.g. `kube_pod_status_phase{namespace!=\"\
+    kube-system\"} == 1` or `kube_pod_info{namespace!=\"kube-system\"}` \u2014 it\
+    \ returns all pods cleanly in ~4 KB without spillover.\n- For a single namespace,\
+    \ use `pods_list_in_namespace`. For node/pod CPU & memory, use `nodes_top` / `pods_top`.\n\
+    - Use short time ranges (15m-1h) and small log limits (20-50 lines).\n- Always\
+    \ cite the exact metric/LogQL/resource you queried and observed values."
 ingress:
   enabled: true
   className: traefik
   hosts:
-    - host: ai.abdullahsameh.tech
-      paths:
-        - path: /
-          pathType: Prefix
+  - host: ai.abdullahsameh.tech
+    paths:
+    - path: /
+      pathType: Prefix
