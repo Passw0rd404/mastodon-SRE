@@ -1,21 +1,58 @@
 # mastodon-SRE
 
-GitOps Kubernetes stack for Mastodon with Observability (Mimir, Loki, Tempo, Grafana, Alloy), Security (Falco, Trivy), and a read-only AI SRE assistant (Hermes + `grafana-mcp` + `kubernetes-mcp`), managed via Argo CD and Sealed Secrets.
+![Mastodon SRE on Kubernetes](first-kubernetes-cluster.png)
 
-> **Want to deploy this repo yourself?** Follow **[SETUP.md](./SETUP.md)** for everything you need to replace, seal, and run.
+A monitoring-first Kubernetes SRE platform running **Mastodon**, built with **Argo CD GitOps**, **Bitnami Sealed Secrets**, **Mimir / Loki / Tempo / Alloy / Grafana HA**, **Falco & Trivy**, and a read-only **Hermes AI SRE** assistant via MCP.
 
-## `Taskfile.yml` Reference
+Read the full story behind this project on my blog: **[First Kubernetes Cluster — Architecture, Monitoring & Lessons Learned](https://abdullahsameh.tech/blog/first-kubernetes-cluster)**
 
-All cluster tasks require `CTX=<kubectl-context>` (enforced by the internal `guard` task so your active context is never used accidentally).
+---
 
-| Task | What It Does | When to Use |
-|---|---|---|
-| `task bootstrap CTX=<ctx>` | Runs `argocd:install`, `sealed:key`, and `argocd:root` in order. | **Once per new cluster** after pushing your values and Sealed Secrets. |
-| `task argocd:install CTX=<ctx>` | Creates `argocd` namespace, installs Argo CD `v3.6.2`, applies `argocd-cm-health.yaml`, waits for pods. | Installing/upgrading Argo CD alone. |
-| `task argocd:root CTX=<ctx>` | Applies `charts/argocd/root.yaml` (App-of-Apps). | Re-applying the root Application separately. |
-| `task argocd:ui CTX=<ctx>` | Port-forwards Argo CD UI to `https://localhost:8080`. | Viewing/syncing apps in browser. |
-| `task argocd:password CTX=<ctx>` | Prints initial Argo CD `admin` password. | First login to Argo CD UI. |
-| `task sealed:keygen` | Creates 4096-bit keypair in `.secrets/` (gitignored) and cert at `charts/sealed-secrets/sealed-secrets.crt`. | **Once** on first repo setup (fails safely if key exists). |
-| `task sealed:key CTX=<ctx> [KEY=path]` | Applies `.secrets/sealed-secrets-key.yaml` to `kube-system`. | Called by `bootstrap`, or restoring a cluster from a backup key. |
-| `task sealed:seal IN=charts/<area>/ci/<file>.yaml` | Seals a `ci/` secret using `sealed-secrets.crt` into `secrets/`. | Whenever adding or rotating any secret. |
-| `task mastodon:create-admin CTX=<ctx> EMAIL=<email>` | Creates and approves the Mastodon `admin` Owner user. | **Once** after initial Mastodon deploy. |
+## Documentation Map
+
+| Document | What You Will Find Inside |
+|---|---|
+| **[SETUP.md](./SETUP.md)** | Step-by-step guide to fork the `template` branch, replace `REPLACE_ME` values, generate Sealed Secrets, and bootstrap a cluster |
+| **[docs/architecture.md](./docs/architecture.md)** | End-to-end ASCII request flow (`cloudflared` -> `traefik` -> Mastodon / Grafana / Hermes) and namespace/workload map |
+| **[docs/gitops-and-secrets.md](./docs/gitops-and-secrets.md)** | Argo CD App-of-Apps sync waves (`-1` to `5`), Sealed Secrets workflow, `main` vs `template` branches, and `Taskfile.yml` reference |
+| **[docs/observability-and-alerting.md](./docs/observability-and-alerting.md)** | Mimir, Loki, Tempo, Alloy, Blackbox, 54 dashboards, and 38 generated alert rules (`values-alerting.yaml`) |
+| **[docs/security-and-ai.md](./docs/security-and-ai.md)** | Falco, Trivy, read-only Hermes + `grafana-mcp` / `kubernetes-mcp` boundaries, and production hardening gaps |
+| **[docs/operations.md](./docs/operations.md)** | Day-2 workflows and full reference for every helper script in `scripts/` |
+
+---
+
+## Repository Structure
+
+~~~text
+.
+├── charts/
+│   ├── argocd/          # Root App-of-Apps (root.yaml), 30 apps/, namespaces/, health checks
+│   ├── ai/              # Hermes Agent values, grafana-mcp & kubernetes-mcp, secrets/
+│   ├── cloudflared/     # Cloudflare Tunnel deployment & sealed credentials
+│   ├── cnpg/            # CloudNativePG Postgres cluster, PgBouncer RW/RO poolers, Grafana DB
+│   ├── eck/             # ECK Elasticsearch cluster & exporter user
+│   ├── mastodon/        # Mastodon web, Sidekiq, streaming & app secrets
+│   ├── monitoring/      # Mimir, Loki, Tempo, Grafana (+ alerting), Alloy, Blackbox, Exporters, PodMonitors
+│   ├── operators/       # CNPG & ECK operator Helm values
+│   ├── redis-ha/        # Split Valkey/Redis HA clusters (queue noeviction vs cache allkeys-lru)
+│   ├── sealed-secrets/  # Sealed Secrets controller config & public certificate
+│   ├── security/        # Falco (modern_ebpf) & Trivy Operator
+│   └── traefik/         # Internal ClusterIP Traefik ingress with JSON logs & OTLP tracing
+├── dashboards/          # 54 Grafana dashboards across 7 folders (application..security)
+├── docs/                # Full architecture, GitOps, observability, security, and ops docs
+├── scripts/             # Alert generator, dashboard helpers, R2 check, token & DB metric scripts
+├── SETUP.md             # Deployment & customization guide for forks
+└── Taskfile.yml         # Explicit-CTX bootstrap, sealing, Argo CD & Mastodon admin tasks
+~~~
+
+---
+
+## Quick Start (`Taskfile.yml`)
+
+| Task | Purpose |
+|---|---|
+| `task sealed:keygen` | Generate your clusters Sealed Secrets keypair (first time only) |
+| `task sealed:seal IN=<ci-file>` | Encrypt a local `ci/` Secret into `secrets/` |
+| `task bootstrap CTX=<ctx>` | Install Argo CD, apply sealing key, and launch `root.yaml` |
+| `task argocd:password CTX=<ctx>` / `task argocd:ui CTX=<ctx>` | Get initial Argo CD password and port-forward UI to `localhost:8080` |
+| `task mastodon:create-admin CTX=<ctx> EMAIL=<email>` | Create and approve the initial Mastodon Owner user |
