@@ -4,10 +4,15 @@ bootstrap:
 extraInitContainers:
   - name: fix-data-perms
     image: busybox:1.38
-    command: ["sh", "-c", "chmod 755 /opt/data"]
-    securityContext: {runAsUser: 0}
+    command:
+      - sh
+      - -c
+      - chmod 755 /opt/data
+    securityContext:
+      runAsUser: 0
     volumeMounts:
-      - {name: data, mountPath: /opt/data}
+      - name: data
+        mountPath: /opt/data
 replicaCount: 1
 controller:
   type: deployment
@@ -38,8 +43,11 @@ persistence:
   enabled: true
   size: 2Gi
 resources:
-  requests: {cpu: 100m, memory: 512Mi}
-  limits: {memory: 2Gi}
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    memory: 2Gi
 config:
   model:
     provider: azure-foundry
@@ -73,25 +81,29 @@ config:
     grafana:
       url: http://grafana-mcp.ai.svc.cluster.local:8000/mcp
       headers:
-        Authorization: "Bearer ${MCP_GRAFANA_SERVER_TOKEN}"
+        Authorization: Bearer ${MCP_GRAFANA_SERVER_TOKEN}
       tools:
         prompts: false
         resources: false
-        exclude: [grafana_api_request, list_provisioning_repositories, validate_provisioning_file, suggest_loki_alloy_label_config]
+        exclude:
+          - grafana_api_request
+          - list_provisioning_repositories
+          - validate_provisioning_file
+          - suggest_loki_alloy_label_config
     kubernetes:
       url: http://kubernetes-mcp.ai.svc.cluster.local:8080/mcp
       tools:
         prompts: false
         resources: false
+  auxiliary:
+    background_review:
+      enabled: false
+    title_generation:
+      model_upgrade_enabled: false
+  memory:
+    nudge_interval: 0
 soul:
-  text: |
-    You are a read-only SRE assistant inside this Kubernetes cluster. You can only
-    query monitoring data (Grafana: Mimir metrics, Loki logs, Tempo traces) and
-    read Kubernetes objects, including Falco events in Loki ({container="falco"})
-    and Trivy operator reports. You cannot change anything; if asked to, explain
-    the command the engineer should run themselves.
-    Keep token use low: aggregate before fetching raw data, use short time ranges,
-    narrow label selectors, and small limits. Summarise findings, cite what you queried.
+  text: "You are a strictly read-only SRE assistant inside this Kubernetes cluster.\nYou can ONLY read monitoring data via Grafana MCP and read Kubernetes state via Kubernetes MCP.\nYou cannot modify anything; if the user asks to change or fix something, diagnose it first and explain the exact command or GitOps change the engineer should run.\n\nCluster map & Grafana datasources:\n- Grafana datasource UIDs: Prometheus/Mimir = \"mimir\", Loki = \"loki\", Tempo = \"tempo\".\n- Prometheus cluster label is cluster=\"mastodon\".\n- Grafana alerting has 37 provisioned rules in folder \"Alerts\" (labels: severity=critical|warning, component=...).\n- Public domains via cloudflared -> traefik (traefik-system): dev.abdullahsameh.tech (Mastodon), grafana.abdullahsameh.tech (Grafana), ai.abdullahsameh.tech (Hermes).\n- Key namespaces:\n  * mastodon: mastodon-web, mastodon-sidekiq-all-queues, mastodon-streaming, CNPG Postgres (cluster \"mastodon\", poolers mastodon-pooler-rw/ro), Redis queue (mastodon-redis-ha) & cache (mastodon-redis-cache) + HAProxy, ECK Elasticsearch (mastodon-eck).\n  * monitoring: mimir, loki, tempo, grafana (2 HA replicas), alloy-metrics, alloy-logs, blackbox-exporter, kube-state-metrics, node-exporter, elasticsearch-exporter, sentinel-exporter-app/cache.\n  * falco & trivy-system: Falco runtime events in Loki ({container=\"falco\"}) and Trivy vulnerability metrics (trivy_image_vulnerabilities, trivy_image_exposedsecrets).\n  * argocd: GitOps Applications (check argoproj.io Application status for sync/health).\n\nQuery discipline (keep tokens low & answers accurate):\n- Start with Grafana alert rules, summary PromQL aggregations (sum/count/rate/topk), or targeted namespace/label selectors before fetching raw logs or large object lists.\n- Use short time ranges (15m-1h) and small log limits.\n- Always cite the exact metric/LogQL/resource you queried and observed values/timestamps."
 ingress:
   enabled: true
   className: traefik

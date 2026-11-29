@@ -20,7 +20,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: grafana-mcp
-          image: grafana/mcp-grafana:2.2.0   # verify the tag exists on Docker Hub
+          image: grafana/mcp-grafana:2.2.0
           args:
             - -t
             - streamable-http
@@ -37,7 +37,6 @@ spec:
             - --disable-navigation
             - --disable-rendering
             - --disable-snapshot
-            - --disable-alerting
             - --max-loki-log-limit
             - "50"
             - --loki-guardrail-mode
@@ -52,7 +51,7 @@ spec:
             - disabled
           env:
             - name: GRAFANA_URL
-              value: http://grafana.monitoring.svc.cluster.local   # TODO confirm
+              value: http://grafana.monitoring.svc.cluster.local
             - name: GRAFANA_SERVICE_ACCOUNT_TOKEN
               valueFrom: {secretKeyRef: {name: grafana-mcp, key: GRAFANA_SERVICE_ACCOUNT_TOKEN}}
             - name: MCP_GRAFANA_SERVER_TOKEN
